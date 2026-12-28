@@ -11,7 +11,7 @@ function Footer() {
     <footer className="md:min-h-screen bg-linear-to-tl md:pt-20 from-gray-500/20 via-gray-400/60 to-transparent flex flex-col gap-10" >
       <div className="flex flex-col items-center gap-6">
         <h2 className="text-8xl">
-          Let's Make It Happen
+          Let's Make <span className="font-corthia">It Happen</span>
         </h2>
         <p className="text-2xl  w-2xl ">
           Always Open to new Opportunities, collaborations, and creative challenges.
@@ -34,7 +34,7 @@ function Footer() {
           <span>&copy;2026 Rakesh Pegu. All rights reserved</span>
       </div>
       
-      <h3 className="w-full text-center md:text-[10em] font-bold font-serif"> RAKESH PEGU </h3>
+      <h3 className="w-full text-center md:text-[10em] font-bold font-serif"> RAKESH <span className="font-dancing">PEGU</span> </h3>
 
     </footer>
   );

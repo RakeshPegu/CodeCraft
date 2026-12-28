@@ -6,7 +6,7 @@ function HeroSection() {
   return (
     <section className="relative max-h-screen h-screen flex pt-100 mt-8   flex-col items-center bg-linear-to-t from-black/90 md:from-black/90  md:via-black/20 to-transparent ">
     <div className=" z-10 flex flex-col gap-4 absolute top-16 md:top-6  text-black items-center">
-      <h1 className= "text-[3em] sm:text-8xl   text-nowrap md:text-[8em] lg:text-[12em] font-bold font-mono">RAKESH PEGU</h1>
+      <h1 className= "text-[3em] sm:text-8xl   text-nowrap md:text-[8em] lg:text-[12em] font-bold ">RAKESH <span className="font-dancing">PEGU</span></h1>
   
     </div>
     <div className="z-20 absolute  top-0  sm:-top-6 md:top-0 w-full sm:h-full flex flex-col justify-center items-center h-[80%]">

@@ -5,9 +5,9 @@ function About() {
   return (
     <section className="md:min-h-screen w-full bg-linear-to-bl md:pt-30 from-transparent via-gray-300 to-transparent flex flex-col gap-10 md:py-20">
       <div className="flex flex-col items-center px-4">
-        <h2 className="text-2xl text-gray-500 font-mono">/Who Am I</h2>
-        <h3 className="text-4xl md:text-6xl text-center font-mono">
-          Pushing Boundaries Since 2025
+        <h2 className="text-2xl text-gray-500 font-corthia">/Who Am I</h2>
+        <h3 className="text-4xl md:text-6xl text-center font-serif">
+          Pushing Boundaries <span className="text-gray-500">Since 2025</span>
         </h3>
       </div>
 

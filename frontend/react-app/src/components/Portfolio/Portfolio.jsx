@@ -39,11 +39,11 @@ function Portfolio() {
   return (
     <section
       id="project"
-      className='md:min-h-screen flex flex-col gap-20 md:py-40'       
+      className='md:min-h-screen flex flex-col gap-20 md:py-40 bg-linear-to-br from-gray-500/40  to-transparent'       
     >
       <div className='flex flex-col items-center'>
-        <h2 className='text-2xl text-gray-500 font-mono'> /Best Projects</h2>
-        <h3 className='text-6xl font-mono'> Seleted Works</h3>
+        <h2 className='text-2xl text-gray-500 font-corthia'> /Best Projects</h2>
+        <h3 className='text-6xl font-serif'> Seleted Works</h3>
       </div>
 
       <div>
@@ -60,7 +60,7 @@ function Portfolio() {
           ">
             
           {projects.map((project, index)=>(
-            <div key={index} className=' flex justify-center sm:justify-normal'>
+            <div key={index} className=' flex justify-center sm:justify-normal '>
               <ProjectCard name={project.name} href={project.live} src={project.imgeUrl} description={project.description} githubProjectRef={project.githubProjectRef}/>
             </div>
 
