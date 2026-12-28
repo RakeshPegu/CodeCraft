@@ -6,10 +6,10 @@ function Portfolio() {
 
   const projects = [
     {
-      name:'HORIZON',
-      imgeUrl:'./horizon.png',
-      live:'https://service-website-lemon.vercel.app/',
-      description:"A webite agency that helps businesses and professionals establish their online presence through custom websites and portfolio solutions.",
+      name:'Zion&Zenth',
+      imgeUrl:'./zion.png',
+      live:'https://real-estate-ten-tau-88.vercel.app/',
+      description:"A webite for a real estate company where they can showcase their properties and receive enquiry and handle those enquires in a dashboard",
       githubProjectRef:'https://github.com/RakeshPegu/ServiceWebsite'
     },
     {
@@ -18,92 +18,37 @@ function Portfolio() {
       live:'https://dental-clinic-website-zeta-opal.vercel.app/',
       description:"A web application built for a dental clinic where user can book appointment or contact the clinic through this site.",
       githubProjectRef:'https://github.com/RakeshPegu/Tradi-Vibe'
-    }
+    },
+    {
+      name:"rentLogis",
+      imageUrl:'./equipmentrental.png',
+      live:"https://rent-logis.vercel.app/",
+      description:"A web application built for an equipment rental businesses where they can list their available equipments and also handle those equipment listing and enquiry",
+      githubProjectRef:"https://github.com/RakeshPegu/Tradi-Vibe"
+    },
+    {
+      name:"Innovhubs",
+      imimgeUrl:'./innovhubs.png',
+      live:"https://www.innovhubs.com/",
+      description:"A web application built for an agency that offers software services to businesses",
+      githubProjectRef:"https://github.com/RakeshPegu/Tradi-Vibe"
+
+    },
 
   ]
   return (
     <section
       id="project"
-      className="
-        relative
-        overflow-hidden
-        py-16 sm:py-24 lg:py-32
-        lg:px-12
-        min-h-screen
-        flex
-        flex-col
-
-        "
+      className='md:min-h-screen flex flex-col gap-20 md:py-40'       
     >
-
+      <div className='flex flex-col items-center'>
+        <h2 className='text-2xl text-gray-500 font-mono'> /Best Projects</h2>
+        <h3 className='text-6xl font-mono'> Seleted Works</h3>
+      </div>
 
       <div>
-        {/* Section Header */}
-        <div className="mb-24 text-center flex flex-col items-center">
-          <p
-            className="
-              mb-4
-              text-base
-              sm:text-xl
-              font-semibold
-              uppercase
-              tracking-[0.3em]
-              text-blue-400
-            "
-          >
-            Portfolio
-          </p>
 
-          <h2
-            className="
-              text-4xl
-              font-bold
-              leading-tight
-              text-white
-              md:text-6xl
-            "
-          >
-            Building products that solve real problems
-            
-          </h2>
-
-          <p
-            className="
-              mx-auto
-              mt-8
-              max-w-3xl
-              text-md
-              sm:text-lg
-              leading-relaxed
-              text-slate-400
-            "
-          >
-            I enjoy building scalable web applications,
-            backend systems, and products that deliver
-            meaningful value to users while maintaining
-            performance, reliability, and great user
-            experiences.
-          </p>
-        </div>
-
-        {/* Projects Heading */}
-        <div className="mb-12 flex items-center gap-4">
-          <div className="h-px flex-1 bg-white/10" />
-
-          <h3
-            className="
-              whitespace-nowrap
-              text-2xl
-              font-semibold
-              text-white
-            "
-          >
-            Featured Projects
-          </h3>
-
-          <div className="h-px flex-1 bg-white/10" />
-        </div>
-
+        
         {/* Projects Grid */}
         <div
           className="
@@ -111,6 +56,7 @@ function Portfolio() {
             grid-cols-1        
             lg:grid-cols-[repeat(auto-fit,minmax(320px,1fr))]
             gap-6 sm:gap-8
+            px-4
           ">
             
           {projects.map((project, index)=>(

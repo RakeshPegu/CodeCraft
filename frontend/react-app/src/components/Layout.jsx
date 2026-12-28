@@ -13,7 +13,7 @@ function Layout(){
         <>
           <header>
             <Navbar/>
-          </header>
+          </header> 
           <main>
             <ScrollToTop/>
             <Outlet/>        

@@ -7,7 +7,6 @@ function VerifyOtp(){
     const navigate = useNavigate()
     const location = useLocation()
     const stateData = location.state?.data
-    console.log('data to send sign up', stateData)
     const inputRefs = useRef([])
 
     const handleChange = (e, index) => {

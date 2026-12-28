@@ -3,7 +3,8 @@ import MenuCard from "@/subComponent/menu";
 import SendEmail from "@/subComponent/sendEmail";
 import {  useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
-import { Menu, User} from "lucide-react";
+import { ArrowRight, Menu, User} from "lucide-react";
+import { Button } from "./ui/button";
 
 function Navbar() {
   const [menuState, setMenuState] = useState(false);
@@ -63,18 +64,19 @@ function Navbar() {
     <>
       <nav
         className="
-          sticky top-1  
+          fixed top-3  
           z-40     
           w-[99%]
-          flex h-16 
-          items-center justify-between
+          flex 
+          items-center 
+          justify-between
           rounded-2xl
-          border border-white/10
-          bg-white/5
           px-5
           lg:px-9
-          backdrop-blur-2xl
-          shadow-lg
+          
+
+        
+
         "
       >
         {/* Logo */}
@@ -84,23 +86,22 @@ function Navbar() {
               text-3xl
               font-bold
               cursor-pointer
-              text-gray-200
+              text-gray-500
               bg-clip-text
               
             "
           >
-            Rakesh <span className="text-fuchsia-600 text-4xl">.</span>
+            Rakesh <span className="text-black text-4xl">.</span>
           </h1>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden sm:flex items-center gap-2 lg:gap-4">
+        <div className="hidden sm:flex items-center gap-2 lg:gap-4 ">
           <button
             onClick={handleAbout}
             className="
               rounded-xl
               px-4 py-2
-              text-slate-300
               transition-all
               duration-300
               hover:bg-white/10
@@ -116,7 +117,6 @@ function Navbar() {
             className="
               rounded-xl
               px-4 py-2
-              text-slate-300
               transition-all
               duration-300
               hover:bg-white/10
@@ -124,7 +124,7 @@ function Navbar() {
               cursor-pointer
             "
           >
-            Projects
+            Portfolio
           </button>
 
           <button
@@ -132,7 +132,6 @@ function Navbar() {
             className="
               rounded-xl
               px-4 py-2
-              text-slate-300
               transition-all
               duration-300
               hover:bg-white/10
@@ -143,49 +142,13 @@ function Navbar() {
             Skills
           </button>
 
-          {/* Contact CTA */}
-          <div className="relative">
-            <button
-              onClick={handleContactClick}
-              className="
-                rounded-xl
-              bg-gray-200
-                px-5 py-2
-                transition-all
-                duration-300
-                hover:bg-gray-100
-                hover:shadow-lg
-                hover:shadow-blue-500/30
-                cursor-pointer
-                text-black
-              "
-            >
-              Contact Me
-            </button>
-
-
-          </div>
-
-          {/* Profile */}
-          <NavLink to="/profile">
-            <div
-              className="
-                flex h-11 w-11
-                items-center justify-center
-                rounded-full
-                border border-white/10
-                bg-white/5
-                transition-all
-                duration-300
-                hover:bg-white/10
-                hover:scale-105
-              "
-            >
-              <span className="material-symbols-outlined text-slate-300">
-                <User/>
-              </span>
-            </div>
-          </NavLink>
+   
+        </div>
+        <div className="hidden md:flex">
+          <Button className={'rounded-[30px] bg-black text-white'}>
+            <ArrowRight/>
+            Get In Touch
+          </Button>
         </div>
 
         {/* Mobile Menu */}

@@ -11,8 +11,8 @@ function ProjectCard({ name, description, src ,href, githubProjectRef}) {
       relative
       overflow-hidden
       rounded-3xl
-      border border-white/10
-      bg-white/5
+      shadow-xl
+      bg-white/10
       backdrop-blur-xl
       transition-all
       duration-500
@@ -77,14 +77,14 @@ function ProjectCard({ name, description, src ,href, githubProjectRef}) {
       {/* Content */}
       <div className="relative p-6">
         <div className="mb-4">
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-slate-700">
             {name}
           </h2>
 
           <div className="mt-2 h-1 w-12 rounded-full bg-blue-500 transition-all duration-500 group-hover:w-20" />
         </div>
 
-        <p className="mb-6 leading-relaxed text-slate-300">
+        <p className="mb-6 leading-relaxed text-slate-700">
           {description}
         </p>
 
@@ -93,7 +93,7 @@ function ProjectCard({ name, description, src ,href, githubProjectRef}) {
             className="
               flex-1
               rounded-xl
-              bg-white
+              bg-gray-400
               text-black
               hover:bg-slate-200
               cursor-pointer
@@ -112,9 +112,10 @@ function ProjectCard({ name, description, src ,href, githubProjectRef}) {
               rounded-xl
               border-white/20
               bg-white/5
-              text-white
               hover:bg-white/10
               cursor-pointer
+              ring-1
+              ring-gray-400
             "
           >
             <a href={githubProjectRef}  className="flex items-center justify-center" >

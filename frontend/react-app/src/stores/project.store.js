@@ -43,6 +43,7 @@ export const projectAuth = create((set, get)=>({
         }
         
     },
+
     getProject: async()=>{
         try {
             const res = await apiRequest.get('/projects/:projectId')

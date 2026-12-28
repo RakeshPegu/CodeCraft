@@ -1,141 +1,41 @@
-import { Link, useLocation, useNavigate } from "react-router";
-
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
+import {ArrowRight} from 'lucide-react'
+import { Button } from '@/components/ui/button'
 function Footer() {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const scrollToSection = (id) => {
-    if(location.pathname === '/'){
-      const section = document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  const footerLinks = [
+     "Home", "About", "Portfolio", 'Contact'
 
-    }
-    navigate('/')
-    const timer = setTimeout(()=>{
-      document.getElementById(id)?.scrollIntoView({behavior:'smooth'})
-    },500)
-    return ()=>{
-      clearInterval(timer)
-    }
-    
-  
-
-  };
+  ]
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-3">
-          
-          {/* Brand */}
-          <div>
-            <h2 className="text-2xl font-bold text-white">
-              Rakesh Pegu
-            </h2>
+    <footer className="md:min-h-screen bg-linear-to-tl md:pt-20 from-gray-500/20 via-gray-400/60 to-transparent flex flex-col gap-10" >
+      <div className="flex flex-col items-center gap-6">
+        <h2 className="text-8xl">
+          Let's Make It Happen
+        </h2>
+        <p className="text-2xl  w-2xl ">
+          Always Open to new Opportunities, collaborations, and creative challenges.
+          Let's work together to bring your ideas to life
+        </p>
+        <Button className={'rounded-[30px] text-white bg-black mt-6'}>
+          <ArrowRight/>
+           Get In Touch
 
-            <p className="mt-4 leading-relaxed text-slate-400">
-              Full-Stack Developer focused on building scalable backend
-              systems, modern web applications, and reliable digital
-              experiences.
-            </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold text-white">
-              Navigation
-            </h3>
-
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/"
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  Home
-                </Link>
-              </li>
-
-              <li>
-                <button
-                  onClick={() => scrollToSection("project")}
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  Projects
-                </button>
-              </li>
-
-              <li>
-                <button
-                  onClick={() => scrollToSection("about")}
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  About
-                </button>
-              </li>
-
-              <li>
-                <button
-                  onClick={() => scrollToSection("skill")}
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  Skills
-                </button>
-              </li>
-
-           </ul>
-          </div>
-
-          {/* Socials */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold text-white">
-              Connect
-            </h3>
-
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="https://github.com/RakeshPegu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  GitHub
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/rakeshpegu/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  LinkedIn
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#"
-                  className="transition-colors hover:text-cyan-400"
-                >
-                  Fiverr
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-sm text-slate-500 md:flex-row">
-          <p>
-            © {new Date().getFullYear()} Rakesh Pegu. All rights reserved.
-          </p>
-
-          <p>
-            Built with React, Tailwind CSS & TypeScript.
-          </p>
-        </div>
+        </Button>
       </div>
+      <div className="flex justify-between mx-10 ">
+          <ul className="flex flex-row gap-6">
+            {footerLinks.map((links, index)=>(
+              <li key={index} className="text-lg">
+                {links}
+              </li>
+            ))}
+          </ul>
+          <span>&copy;2026 Rakesh Pegu. All rights reserved</span>
+      </div>
+      
+      <h3 className="w-full text-center md:text-[10em] font-bold font-serif"> RAKESH PEGU </h3>
+
     </footer>
   );
 }
