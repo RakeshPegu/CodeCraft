@@ -75,11 +75,11 @@ const Skills = () => {
   return (
     <section
       ref={sectionRef}
-      className="overflow-hidden bg-linear-to-br from-transparent via-gray-500/70  to-gray-300 py-10 md:flex md:min-h-screen md:flex-col md:justify-between md:gap-20 md:py-20"
+      className="overflow-hidden bg-linear-to-br from-transparent via-gray-500/70  to-gray-300 py-10 md:flex md:min-h-screen md:flex-col md:justify-between md:gap-20  md:py-20"
     >
-      <div className="flex flex-col items-center px-4 text-center">
+      <div className="flex flex-col items-center px-4 text-center gap-6">
         <h2 className="text-2xl text-gray-400 font-corthia">/Skills & Technologies</h2>
-        <h3 className="font-serif text-3xl md:text-6xl">Always Learning Always Building</h3>
+        <h3 className="font-serif text-3xl md:text-6xl">Always Learning <span className="font-corthia text-gray-700">Always Building</span> </h3>
       </div>
 
       {/* Viewport: hides the overflow */}

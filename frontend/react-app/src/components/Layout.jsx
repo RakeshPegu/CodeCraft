@@ -14,7 +14,7 @@ function Layout(){
           <header>
             <Navbar/>
           </header> 
-          <main>
+          <main className="overflow-x-hidden">
             <ScrollToTop/>
             <Outlet/>        
             <Footer/>

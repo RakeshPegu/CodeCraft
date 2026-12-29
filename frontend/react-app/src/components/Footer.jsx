@@ -8,12 +8,12 @@ function Footer() {
   ]
 
   return (
-    <footer className="md:min-h-screen bg-linear-to-tl md:pt-20 from-gray-500/20 via-gray-400/60 to-transparent flex flex-col gap-10" >
+    <footer className="md:min-h-screen bg-linear-to-tl md:pt-20 from-gray-500/20 via-gray-400/60 to-transparent flex flex-col items-center py-10 gap-10" >
       <div className="flex flex-col items-center gap-6">
-        <h2 className="text-8xl">
+        <h2 className="text-6xl md:text-8xl text-center">
           Let's Make <span className="font-corthia">It Happen</span>
         </h2>
-        <p className="text-2xl  w-2xl ">
+        <p className="text-2xl w-[90%]  sm:w-2xl ">
           Always Open to new Opportunities, collaborations, and creative challenges.
           Let's work together to bring your ideas to life
         </p>
@@ -23,18 +23,18 @@ function Footer() {
 
         </Button>
       </div>
-      <div className="flex justify-between mx-10 ">
-          <ul className="flex flex-row gap-6">
+      <div className="flex flex-col w-full md:flex-row items-center  gap-4 justify-between mx-10 ">
+          <ul className="flex flex-row gap-2 sm:gap-6  w-full  justify-center md:gap-10">
             {footerLinks.map((links, index)=>(
               <li key={index} className="text-lg">
                 {links}
               </li>
             ))}
           </ul>
-          <span>&copy;2026 Rakesh Pegu. All rights reserved</span>
+          <span className="text-center w-full ">&copy;2026 Rakesh Pegu. All rights reserved</span>
       </div>
       
-      <h3 className="w-full text-center md:text-[10em] font-bold font-serif"> RAKESH <span className="font-dancing">PEGU</span> </h3>
+      <h3 className="w-full text-center text-6xl sm:text-8xl md:text-[10em] font-bold font-serif"> RAKESH <span className="font-dancing">PEGU</span> </h3>
 
     </footer>
   );

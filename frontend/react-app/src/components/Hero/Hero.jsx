@@ -15,7 +15,7 @@ function HeroSection() {
     </div>    
     <div className="z-30 w-full h-full  text-white  font-semibold absolute  justify-around items-center md:items-baseline flex flex-col top-0 ">
 
-      <div className=" absolute bottom-26 flex  flex-col gap-10 items-center ">
+      <div className=" absolute bottom-26 flex md:-left-14 lg:-left-10 flex-col gap-10 items-center ">
         <div className="w-[90%] flex flex-col items-center ">
         <h2 className=" font-bold text-lg text-center" >
           A  FullStack Developer and a Freelancer
@@ -23,7 +23,7 @@ function HeroSection() {
         <p className="w-[70%] text-center ">passionate about building scalable and beautifull websites and software</p>
         </div>
         
-        <Button className='bg-white w-100  md:w-60 rounded-2xl py-4 flex gap-4 items-center  text-black' >
+        <Button className='bg-white w-[90%] md:w-60 rounded-2xl py-4 flex gap-4 items-center  text-black' >
          
           Get in Touch
            <ArrowRight/>
