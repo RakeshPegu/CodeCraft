@@ -96,7 +96,7 @@ function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden sm:flex items-center gap-2 lg:gap-4 ">
+        <div className="hidden sm:flex items-center gap-2 lg:gap-4  font-semibold ">
           <button
             onClick={handleAbout}
             className="

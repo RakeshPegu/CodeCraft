@@ -7,28 +7,28 @@ function Portfolio() {
   const projects = [
     {
       name:'Zion&Zenth',
-      imgeUrl:'./zion.png',
+      imgUrl:'./zion.png',
       live:'https://real-estate-ten-tau-88.vercel.app/',
       description:"A webite for a real estate company where they can showcase their properties and receive enquiry and handle those enquires in a dashboard",
       githubProjectRef:'https://github.com/RakeshPegu/ServiceWebsite'
     },
     {
       name:'Serene Smile',
-      imgeUrl:'./serene.png',
+      imgUrl:'./serene.png',
       live:'https://dental-clinic-website-zeta-opal.vercel.app/',
       description:"A web application built for a dental clinic where user can book appointment or contact the clinic through this site.",
       githubProjectRef:'https://github.com/RakeshPegu/Tradi-Vibe'
     },
     {
       name:"rentLogis",
-      imageUrl:'./equipmentrental.png',
+      imgUrl:'./rentlogis.png',
       live:"https://rent-logis.vercel.app/",
       description:"A web application built for an equipment rental businesses where they can list their available equipments and also handle those equipment listing and enquiry",
       githubProjectRef:"https://github.com/RakeshPegu/Tradi-Vibe"
     },
     {
       name:"Innovhubs",
-      imimgeUrl:'./innovhubs.png',
+      imgUrl:'./innovhub.png',
       live:"https://www.innovhubs.com/",
       description:"A web application built for an agency that offers software services to businesses",
       githubProjectRef:"https://github.com/RakeshPegu/Tradi-Vibe"
@@ -61,7 +61,7 @@ function Portfolio() {
             
           {projects.map((project, index)=>(
             <div key={index} className=' flex justify-center sm:justify-normal '>
-              <ProjectCard name={project.name} href={project.live} src={project.imgeUrl} description={project.description} githubProjectRef={project.githubProjectRef}/>
+              <ProjectCard name={project.name} href={project.live} src={project.imgUrl} description={project.description} githubProjectRef={project.githubProjectRef}/>
             </div>
 
           ))}
