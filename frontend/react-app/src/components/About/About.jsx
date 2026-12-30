@@ -19,8 +19,18 @@ function About() {
             alt="Rakesh Pegu"
             className="bg-black rounded-2xl object-cover w-96 h-100 -rotate-2"
           />
+   
+        </div>
 
-          <div className="flex justify-between w-1/2">
+        <div className="w-full md:w-1/2 px-4 flex flex-col gap-10 justify-between">
+          <p className="text-xl">
+            I'm a full-stack developer passionate about crafting beautiful,
+            intuitive digital experiences and building robust applications that
+            scale. From designing engaging user interfaces to engineering
+            reliable backend systems, I enjoy turning ideas into well-crafted,
+            production-ready applications using modern web technologies.
+          </p>
+          <div className="flex justify-between md:justify-around w-full">
             <div className="flex gap-4 ml-2">
               <a href="https://www.linkedin.com/in/rakeshpegu/">
                 <FaLinkedin size="26px" />
@@ -33,16 +43,6 @@ function About() {
               <span className="text-gray-600">Web Developer</span>
             </div>
           </div>
-        </div>
-
-        <div className="w-full md:w-1/2 px-4">
-          <p className="text-xl">
-            I'm a full-stack developer passionate about crafting beautiful,
-            intuitive digital experiences and building robust applications that
-            scale. From designing engaging user interfaces to engineering
-            reliable backend systems, I enjoy turning ideas into well-crafted,
-            production-ready applications using modern web technologies.
-          </p>
         </div>
       </div>
     </section>
