@@ -1,9 +1,9 @@
 import { FaLinkedin } from "react-icons/fa";
-import { IoLogoInstagram } from "react-icons/io5";
+import { SiFiverr } from "react-icons/si";
 
 function About() {
   return (
-    <section className="md:min-h-screen w-full bg-linear-to-bl md:pt-30 from-transparent via-gray-300 to-transparent flex flex-col gap-10 py-10 md:py-20">
+    <section id="about" className="md:min-h-screen w-full bg-linear-to-bl pt-20  md:pt-30 from-transparent via-gray-300 to-transparent flex flex-col gap-10 py-10 md:py-20">
       <div className="flex flex-col items-center px-4 gap-6">
         <h2 className="text-2xl text-gray-500 font-corthia">/Who Am I</h2>
         <h3 className="text-4xl md:text-6xl text-center font-serif">
@@ -22,9 +22,12 @@ function About() {
 
           <div className="flex justify-between w-1/2">
             <div className="flex gap-4 ml-2">
-              <FaLinkedin size="26px" />
-              <IoLogoInstagram size="26px" />
-            </div>
+              <a href="https://www.linkedin.com/in/rakeshpegu/">
+                <FaLinkedin size="26px" />
+              </a>
+              
+              
+              </div>
             <div>
               <p className="font-semibold">Rakesh Pegu</p>
               <span className="text-gray-600">Web Developer</span>

@@ -1,160 +1,93 @@
-import {
-  User,
-  FolderKanban,
-  Code2,
-  Mail,
-} from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Home, User, FolderKanban, Code2, Mail, ChevronRight } from "lucide-react";
 
-function MenuCard({ showState , handleContactForm}) {
-  const handleAboutClick = () => {
-    const about = document.getElementById("about");
+const links = [
+  { label: "Home", id: "home", Icon: Home },
+  { label: "About Me", id: "about", Icon: User },
+  { label: "Portfolio", id: "project", Icon: FolderKanban },
+  { label: "Skills", id: "skill", Icon: Code2 },
+];
 
-    if (about) {
-      about.scrollIntoView({
-        behavior: "smooth",
-      });
-    }
-  };
+const itemClass =
+  "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-gray-900 cursor-pointer transition-colors hover:bg-black/10";
 
-  const handleProjectClick = () => {
-    const project = document.getElementById("project");
+function MenuCard({ showState, onClose, onNavigate, handleContactForm }) {
+  const menuRef = useRef(null);
 
-    if (project) {
-      project.scrollIntoView({
-        behavior: "smooth",
-      });
-    }
-  };
+  useEffect(() => {
+    if (!showState) return;
 
-  const handleSkillClick = () => {
-    const skill = document.getElementById("skill");
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
 
-    if (skill) {
-      skill.scrollIntoView({
-        behavior: "smooth",
-      });
-    }
-  };
+    const onKeyDown = (e) => e.key === "Escape" && onClose();
+    const onOutsideClick = (e) => {
+      if (menuRef.current?.contains(e.target)) return;
+      if (e.target.closest("[data-menu-toggle]")) return;
+      onClose();
+    };
+    // close if the screen grows past the mobile breakpoint
+    const desktop = window.matchMedia("(min-width: 640px)");
+    const onResize = (e) => e.matches && onClose();
 
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onOutsideClick, true);
+    desktop.addEventListener("change", onResize);
+
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("click", onOutsideClick, true);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [showState, onClose]);
 
   return (
-    <div
-      className={`
-        absolute
-        top-2
-        overflow-x-hidden
-        z-50
-        w-64
-        overflow-hidden
-        rounded-2xl
-        border
-        border-white/15
-        bg-slate-950/75
-        backdrop-blur-2xl
-        shadow-2xl
-        transition-all
-        duration-500
-        ease-[cubic-bezier(0.16,1,0.3,1)]
-        origin-top-right
-        ${
-          showState
-            ? "translate-y-0 right-6 opacity-100 scale-100"
-            : "pointer-events-none -translate-y-4 opacity-0 scale-95"
-        }
-      `}
-    >
-      <div className="p-2">
-        <ul className="flex flex-col gap-1">
-          <li
-            onClick={handleAboutClick}
-            className="
-              flex
-              items-center
-              gap-3
-              rounded-xl
-              px-4
-              py-3
-              text-slate-200
-              cursor-pointer
-              transition-all
-              duration-200
-              hover:bg-white/10
-              hover:text-white
-              hover:translate-x-1
-            "
-          >
-            <User size={18} />
-            <span>About Me</span>
-          </li>
+    <>
+      {/* Backdrop */}
+      <div
+        aria-hidden="true"
+        className={`sm:hidden fixed inset-0 z-30 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${
+          showState ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
-          <li
-            onClick={handleProjectClick}
-            className="
-              flex
-              items-center
-              gap-3
-              rounded-xl
-              px-4
-              py-3
-              text-slate-200
-              cursor-pointer
-              transition-all
-              duration-200
-              hover:bg-white/10
-              hover:text-white
-              hover:translate-x-1
-            "
-          >
-            <FolderKanban size={18} />
-            <span>Projects</span>
-          </li>
-
-          <li
-            onClick={handleSkillClick}
-            className="
-              flex
-              items-center
-              gap-3
-              rounded-xl
-              px-4
-              py-3
-              text-slate-200
-              cursor-pointer
-              transition-all
-              duration-200
-              hover:bg-white/10
-              hover:text-white
-              hover:translate-x-1
-            "
-          >
-            <Code2 size={18} />
-            <span>Skills</span>
-          </li>
-
-          <li
-            onClick={handleContactForm}
-            className="
-              flex
-              items-center
-              gap-3
-              rounded-xl
-              px-4
-              py-3
-              text-slate-200
-              cursor-pointer
-              transition-all
-              duration-200
-              hover:bg-white/10
-              hover:text-white
-              hover:translate-x-1
-            "
-          >
-            <Mail size={18} />
-            <span >Contact Me</span>
-          </li>
+      {/* Drawer */}
+      <nav
+        ref={menuRef}
+        inert={!showState}
+        className={`sm:hidden fixed top-0 right-0 z-40 h-dvh w-64 overflow-y-auto bg-linear-to-tl from-gray-50 to-gray-400 px-2 pt-20 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          showState ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <ul className="flex flex-col  pb-14 gap-2">
+          {links.map(({ label, id, Icon }) => (
+            <li key={id}>
+              <button type="button" onClick={() => onNavigate(id)} className={itemClass}>
+                <span className="rounded-lg bg-white/40 p-2">
+                  <Icon size={18} />
+                </span>
+                <span className="flex-1 text-left">{label}</span>
+                <ChevronRight
+                  size={16}
+                  className="opacity-40 transition-transform group-hover:translate-x-1 group-hover:opacity-100"
+                />
+              </button>
+            </li>
+          ))}
         </ul>
-      </div>
-    </div>
+
+        <button
+          type="button"
+          onClick={handleContactForm}
+          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[30px] bg-black py-3 font-semibold text-white transition-colors hover:bg-amber-400"
+        >
+          <Mail size={18} />
+          Contact Me
+        </button>
+      </nav>
+    </>
   );
 }
 

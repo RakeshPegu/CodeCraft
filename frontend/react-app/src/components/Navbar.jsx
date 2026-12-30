@@ -1,194 +1,111 @@
 import ContactForm from "@/subComponent/ContactForm";
 import MenuCard from "@/subComponent/menu";
 import SendEmail from "@/subComponent/sendEmail";
-import {  useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router";
-import { ArrowRight, Menu, User} from "lucide-react";
+import { useCallback, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
+
+const desktopLinks = [
+  { label: "About", id: "about" },
+  { label: "Portfolio", id: "project" },
+  { label: "Skills", id: "skill" },
+];
 
 function Navbar() {
   const [menuState, setMenuState] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
-  const [showEmailForm, setShowEmailForm] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
-   const handleAbout = () => {  
-      if(location.pathname === '/'){
-        const about = document.getElementById('about')?.scrollIntoView({behavior:'smooth'})
-        return;
-      }
-      navigate('/')
-      const timer = setTimeout(() => {
-        document.getElementById('about')?.scrollIntoView({behavior:'smooth'})
-        
-      }, 500);
-      return ()=> clearTimeout(timer)
-    
-  };
+  const [showEmailForm, setShowEmailForm] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const handleProject = () => {
-     if(location.pathname === '/'){
-       document.getElementById('project')?.scrollIntoView({behavior:"smooth"})
-     }
-     navigate('/')
-     const timer = setTimeout(()=>{
-       document.getElementById('project')?.scrollIntoView({behavior:"smooth"})
+  const closeMenu = useCallback(() => setMenuState(false), []);
 
-     }, 500)
-     return ()=>clearTimeout(timer)
-     
-  };
+  const goTo = (id) => {
+    closeMenu();
+    const onHome = location.pathname === "/";
+    if (!onHome) navigate("/");
 
-  const handleSkill = () => {
-    if(location.pathname === '/'){
-      document.getElementById('skill')?.scrollIntoView({behavior:"smooth"})
-    }
-    navigate('/')
-    const timer = setTimeout(() => {
-      document.getElementById('skill')?.scrollIntoView({behavior:"smooth"})
-      
-    }, 500);
-    return ()=>clearTimeout(timer)
+    // wait for the scroll lock to release, or for the home page to render
+    setTimeout(
+      () => {
+        if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+        else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      },
+      onHome ? 50 : 500
+    );
   };
 
   const handleContactClick = () => {
+    closeMenu();
     setShowContactForm((prev) => !prev);
-    setShowEmailForm(false)
+    setShowEmailForm(false);
   };
-  const handleEmailFormState = ()=>{
-    setShowEmailForm((prev)=>!prev)
-    setShowContactForm(false)
-  }
+
+  const handleEmailFormState = () => {
+    setShowEmailForm((prev) => !prev);
+    setShowContactForm(false);
+  };
 
   return (
     <>
-      <nav
-        className="
-          fixed top-3  
-          z-40     
-          w-[99%]
-          flex 
-          items-center 
-          justify-between
-          rounded-2xl
-          px-5
-          lg:px-9
-          
-
-        
-
-        "
-      >
-        {/* Logo */}
-        <Link to="/">
-          <h1
-            className="
-              text-3xl
-              font-bold
-              cursor-pointer
-              text-gray-500
-              bg-clip-text
-              
-            "
-          >
-            Rakesh <span className="text-black text-4xl">.</span>
+      <nav className="fixed top-3 z-50 flex w-[99%] items-center justify-between rounded-2xl px-5 lg:px-9">
+        <Link to="/" onClick={closeMenu}>
+          <h1 className="cursor-pointer text-3xl font-bold backdrop-blur-2xl rounded-[30px]  text-gray-700">
+            Rakesh <span className="text-4xl text-black">.</span>
           </h1>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden sm:flex items-center gap-2 lg:gap-4  font-semibold ">
-          <button
-            onClick={handleAbout}
-            className="
-              rounded-xl
-              px-4 py-2
-              transition-all
-              duration-300
-              hover:bg-white/10
-              hover:text-white
-              cursor-pointer
-            "
-          >
-            About
-          </button>
-
-          <button
-            onClick={handleProject}
-            className="
-              rounded-xl
-              px-4 py-2
-              transition-all
-              duration-300
-              hover:bg-white/10
-              hover:text-white
-              cursor-pointer
-            "
-          >
-            Portfolio
-          </button>
-
-          <button
-            onClick={handleSkill}
-            className="
-              rounded-xl
-              px-4 py-2
-              transition-all
-              duration-300
-              hover:bg-white/10
-              hover:text-white
-              cursor-pointer
-            "
-          >
-            Skills
-          </button>
-
-   
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-2 font-semibold sm:flex lg:gap-4">
+          {desktopLinks.map(({ label, id }) => (
+            <button
+              key={id}
+              onClick={() => goTo(id)}
+              className="cursor-pointer rounded-xl px-4 py-2 transition-all duration-300 hover:bg-white/10 hover:text-white"
+            >
+              {label}
+            </button>
+          ))}
         </div>
+
         <div className="hidden md:flex">
-          <Button className={'rounded-[30px] bg-black text-white'}>
-            <ArrowRight/>
+          <Button onClick={handleContactClick} className="rounded-[30px] bg-black text-white">
+            <ArrowRight />
             Get In Touch
           </Button>
         </div>
 
-        {/* Mobile Menu */}
-        <div className="sm:hidden relative">
-          <button
-            onClick={() => setMenuState((prev) => !prev)}
-            className="
-              rounded-xl
-              bg-white/10
-              p-2
-              text-white
-            "
-          >
-            <span className="material-symbols-outlined                
-             ">
-              <Menu/>
-            </span>
-          </button>
-
-          {menuState && (
-            <div className="absolute left-20">
-              <MenuCard showState={setMenuState} handleContactForm={handleContactClick}/>
-            </div>
-          )}
-        </div>
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          data-menu-toggle
+          onClick={() => setMenuState((prev) => !prev)}
+          aria-label={menuState ? "Close menu" : "Open menu"}
+          aria-expanded={menuState}
+          className="rounded-xl bg-white/10 p-2 text-black sm:hidden"
+        >
+          {menuState ? <X /> : <Menu />}
+        </button>
       </nav>
-      {/*Contact menu */}
+
+      {/* Outside <nav> so it can sit underneath the navbar */}
+      <MenuCard
+        showState={menuState}
+        onClose={closeMenu}
+        onNavigate={goTo}
+        handleContactForm={handleContactClick}
+      />
+
       <ContactForm
-          formState={showContactForm}
-          changeState={handleContactClick}
-          changeEmailFormState = {handleEmailFormState}
-        />
-          
-      {/* Email Form */}
+        formState={showContactForm}
+        changeState={handleContactClick}
+        changeEmailFormState={handleEmailFormState}
+      />
+
       <SendEmail
         emailFormState={showEmailForm}
         changeEmailFormState={handleEmailFormState}
-        
-      
-        
       />
     </>
   );

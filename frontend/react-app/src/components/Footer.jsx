@@ -8,7 +8,7 @@ function Footer() {
   ]
 
   return (
-    <footer className="md:min-h-screen bg-linear-to-tl md:pt-20 from-gray-500/20 via-gray-400/60 to-transparent flex flex-col items-center py-10 gap-10" >
+    <footer className="md:min-h-screen pt-20 bg-linear-to-tl from-gray-500/20 via-gray-400/60 to-transparent flex flex-col items-center py-10 gap-10" >
       <div className="flex flex-col items-center gap-6">
         <h2 className="text-6xl md:text-8xl text-center">
           Let's Make <span className="font-corthia">It Happen</span>
