@@ -4,16 +4,16 @@ import {ArrowRight} from 'lucide-react'
 function HeroSection() {
 
   return (
-    <section className="relative max-h-screen h-screen flex pt-100 mt-8   flex-col items-center bg-linear-to-t from-black/90 md:from-black/90  md:via-black/20 to-transparent ">
+    <section id="hero" className=" relative max-h-screen h-screen flex pt-100 mt-8   flex-col items-center bg-linear-to-t from-black/90 md:from-black/90  md:via-black/20 to-transparent ">
     <div className=" z-10 flex flex-col gap-4 absolute top-16 md:top-6  text-black items-center">
       <h1 className= "text-[3em] sm:text-8xl   text-nowrap md:text-[8em] lg:text-[12em] font-bold ">RAKESH <span className="font-dancing">PEGU</span></h1>
   
     </div>
-    <div className="z-20 absolute  top-0  sm:-top-6 md:top-0 w-full sm:h-full flex flex-col justify-center items-center h-[80%]">
+    <div className="z-10 absolute  top-0  sm:-top-6 md:top-0 w-full sm:h-full flex flex-col justify-center items-center h-[80%]">
       <img src="./rakesh.png" alt="rakesh" className="object-cover h-full   " />
       
     </div>    
-    <div className="z-30 w-full h-full  text-white  font-semibold absolute  justify-around items-center md:items-baseline flex flex-col top-0 ">
+    <div className="z-10 w-full h-full  text-white  font-semibold absolute  justify-around items-center md:items-baseline flex flex-col top-0 ">
 
       <div className=" absolute bottom-26 flex md:-left-14 lg:-left-10 flex-col gap-10 items-center ">
         <div className="w-[90%] flex flex-col items-center ">

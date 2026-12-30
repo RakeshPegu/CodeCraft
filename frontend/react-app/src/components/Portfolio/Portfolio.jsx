@@ -39,9 +39,9 @@ function Portfolio() {
   return (
     <section
       id="project"
-      className='md:min-h-screen flex flex-col gap-20 md:py-40 bg-linear-to-br pt-20 from-gray-500/40  py-10 to-transparent'       
+      className='min-h-screen  flex flex-col gap-4  justify-center bg-linear-to-br pt-10 md:pt-8 from-gray-500/40   to-transparent'       
     >
-      <div className='flex flex-col items-center gap-6'>
+      <div className='flex flex-col items-center gap-6 md:gap-2'>
         <h2 className='text-2xl text-gray-500 font-corthia'> /Best Projects</h2>
         <h3 className='text-6xl font-serif  text-center'> Seleted Works</h3>
       </div>
