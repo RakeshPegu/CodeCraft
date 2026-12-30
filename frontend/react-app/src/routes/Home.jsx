@@ -23,15 +23,15 @@ function Home() {
           scrollTrigger: {
             trigger: stageRef.current,
             start: "top top",
-            end: "+=7000",
+            end: "+=4000",
             pin: true,
-            scrub: true,
+            scrub:1,
             anticipatePin: 1,
-            refreshPriority: 1, // measure this pin before the ones below it
+            refreshPriority: 1, 
           },
         })
         .from(".about-panel", { xPercent: -100 })
-        .from(".project-panel", { yPercent: -100 })
+        
         .from('.skill-panel', {xPercent:100})
     },
     { scope: stageRef }
@@ -48,17 +48,16 @@ function Home() {
             <About />
           </Suspense>
         </div>
-
-        <div className="project-panel  absolute inset-0  z-20 bg-white">
-          <Suspense fallback={<PortfolioSkeleton />}>
-            <Portfolio />
-          </Suspense>
-        </div>
+        
       </div>
-
+      <Suspense fallback={<PortfolioSkeleton />}>
+        <Portfolio />
+      </Suspense>
       <Suspense className="skill-panel" fallback={<SkillsSkeleton />}>
         <Skill />
       </Suspense>
+              
+
     </main>
   );
 }
