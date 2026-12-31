@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef } from "react";
 import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroSection from "@/components/Hero/Hero";
 import AboutSkeleton from "@/components/About/AboutSkeleton";
@@ -23,7 +23,7 @@ function Home() {
           scrollTrigger: {
             trigger: stageRef.current,
             start: "top top",
-            end: "+=4000",
+            end: () => (window.innerWidth < 768 ? "+=2000" : "+=4000"),
             pin: true,
             scrub:1,
             anticipatePin: 1,
@@ -38,8 +38,8 @@ function Home() {
   );
 
   return (
-    <main>
-      {/* One screen tall: hero underneath, the other panels slide over it */}
+  <main>
+    <div>
       <div ref={stageRef} className="relative h-screen overflow-hidden">
         <HeroSection />
 
@@ -48,18 +48,17 @@ function Home() {
             <About />
           </Suspense>
         </div>
-        
       </div>
-      <Suspense fallback={<PortfolioSkeleton />}>
-        <Portfolio />
-      </Suspense>
-      <Suspense className="skill-panel" fallback={<SkillsSkeleton />}>
-        <Skill />
-      </Suspense>
-              
+    </div>
 
-    </main>
-  );
+    <Suspense fallback={<PortfolioSkeleton />}>
+      <Portfolio />
+    </Suspense>
+    <Suspense fallback={<SkillsSkeleton />}>
+      <Skill />
+    </Suspense>
+  </main>
+);
 }
 
 export default Home;
