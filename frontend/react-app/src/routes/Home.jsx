@@ -31,7 +31,6 @@ function Home() {
           },
         })
         .from(".about-panel", { xPercent: -100 })
-        
         .from('.skill-panel', {xPercent:100})
     },
     { scope: stageRef }
@@ -51,9 +50,9 @@ function Home() {
       </div>
     </div>
 
-    <Suspense fallback={<PortfolioSkeleton />}>
+      <Suspense fallback={<PortfolioSkeleton />}>
       <Portfolio />
-    </Suspense>
+    </Suspense> 
     <Suspense fallback={<SkillsSkeleton />}>
       <Skill />
     </Suspense>

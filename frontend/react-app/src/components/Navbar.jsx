@@ -1,12 +1,13 @@
-import ContactForm from "@/subComponent/ContactForm";
 import MenuCard from "@/subComponent/menu";
 import SendEmail from "@/subComponent/sendEmail";
-import { useCallback, useState } from "react";
+import { useCallback, useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
+import { ContactFormContext } from "@/context/cardContextProvider";
 
 const desktopLinks = [
+  {label:"Home", id:'home'},
   { label: "About", id: "about" },
   { label: "Portfolio", id: "project" },
   { label: "Skills", id: "skill" },
@@ -14,38 +15,28 @@ const desktopLinks = [
 
 function Navbar() {
   const [menuState, setMenuState] = useState(false);
-  const [showContactForm, setShowContactForm] = useState(false);
-  const [showEmailForm, setShowEmailForm] = useState(false);
+  const {isOpen, handleFormState}  = useContext(ContactFormContext)
   const location = useLocation();
   const navigate = useNavigate();
 
   const closeMenu = useCallback(() => setMenuState(false), []);
 
   const goTo = (id) => {
-    closeMenu();
-    const onHome = location.pathname === "/";
-    if (!onHome) navigate("/");
+        closeMenu();
+        const onHome = location.pathname === "/";
+        if (!onHome) navigate("/");
 
-    // wait for the scroll lock to release, or for the home page to render
-    setTimeout(
-      () => {
-        if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-        else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      },
-      onHome ? 50 : 500
-    );
-  };
+        setTimeout(
+          () => {
+            if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+            else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+          },
+          onHome ? 50 : 500
+        );
+    };
 
-  const handleContactClick = () => {
-    closeMenu();
-    setShowContactForm((prev) => !prev);
-    setShowEmailForm(false);
-  };
 
-  const handleEmailFormState = () => {
-    setShowEmailForm((prev) => !prev);
-    setShowContactForm(false);
-  };
+
 
   return (
     <>
@@ -62,7 +53,7 @@ function Navbar() {
             <button
               key={id}
               onClick={() => goTo(id)}
-              className="cursor-pointer rounded-xl px-4 py-2 transition-all duration-300 hover:bg-white/10 hover:text-white"
+              className="cursor-pointer rounded-xl px-4 py-2 transition-all duration-300 hover:bg-white/10 hover:text-slate-400"
             >
               {label}
             </button>
@@ -70,7 +61,7 @@ function Navbar() {
         </div>
 
         <div className="hidden md:flex">
-          <Button onClick={handleContactClick} className="rounded-[30px] bg-black text-white">
+          <Button onClick={handleFormState} className="rounded-[30px] bg-black text-white">
             <ArrowRight />
             Get In Touch
           </Button>
@@ -94,19 +85,12 @@ function Navbar() {
         showState={menuState}
         onClose={closeMenu}
         onNavigate={goTo}
-        handleContactForm={handleContactClick}
+      
       />
 
-      <ContactForm
-        formState={showContactForm}
-        changeState={handleContactClick}
-        changeEmailFormState={handleEmailFormState}
-      />
 
-      <SendEmail
-        emailFormState={showEmailForm}
-        changeEmailFormState={handleEmailFormState}
-      />
+
+      <SendEmail />
     </>
   );
 }

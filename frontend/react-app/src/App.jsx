@@ -7,6 +7,7 @@ import ProjectForm from './routes/ProjectForm';
 import ErrorPage from './routes/Error';
 import Profile from './routes/Profile';
 import VerifyOtp from './routes/Otp';
+import { ContactFormContextProvider } from './context/cardContextProvider';
 
 function App(){
 
@@ -57,7 +58,9 @@ function App(){
 
   ])
    return (
-    <RouterProvider router={router}/>
+    <ContactFormContextProvider>
+       <RouterProvider router={router}/>
+    </ContactFormContextProvider>
   );
 }
 

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
+import { ContactFormContext } from "@/context/cardContextProvider";
 import { useAuthStore } from "@/stores/auth.store";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 
 function SendEmail({ emailFormState, changeEmailFormState }) {
   const initialFormState = {
@@ -10,8 +11,9 @@ function SendEmail({ emailFormState, changeEmailFormState }) {
     email: "",
     message: "",
   };
+   const {isOpen, handleFormState} = useContext(ContactFormContext)
     useEffect(() => {
-    if (emailFormState) {
+    if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -20,16 +22,15 @@ function SendEmail({ emailFormState, changeEmailFormState }) {
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [emailFormState]);
+  }, [isOpen]);
  
   const [formData, setFormData] = useState(initialFormState);
 
   const { isSendingEmail, sendingEmail } = useAuthStore();
 
-  const handleRemove = () => {
-    changeEmailFormState();
-  };
 
+  
+   
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -41,16 +42,19 @@ function SendEmail({ emailFormState, changeEmailFormState }) {
   };
 
   return (
+    <div onClick={handleFormState} className={`fixed backdrop-blur-md  w-full flex items-center h-full justify-center  z-50 ${isOpen? "block opacity-100 " : "hidden"}`}>
     <div
+    onClick={(e) => e.stopPropagation()}
+
       className={`
-         fixed top-20 left-1/2 -translate-x-1/2
+         top-20 
         w-[500px] max-w-[95vw]
         bg-white/90 backdrop-blur-md
         shadow-2xl rounded-2xl
-        border border-gray-200
-        p-6 z-50
+        border border-gray-200 
+        p-6
         text-black
-        ${emailFormState ? "block" : "hidden"}
+        
       `}
     >
       {/* Header */}
@@ -65,7 +69,7 @@ function SendEmail({ emailFormState, changeEmailFormState }) {
         </div>
 
         <button
-          onClick={handleRemove}
+          onClick={handleFormState}
           className="
             w-9 h-9 rounded-full
             flex items-center justify-center
@@ -218,6 +222,7 @@ function SendEmail({ emailFormState, changeEmailFormState }) {
           {isSendingEmail ? "Sending..." : "Send Message"}
         </Button>
       </form>
+    </div>
     </div>
   );
 }

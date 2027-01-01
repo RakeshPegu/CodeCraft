@@ -1,11 +1,14 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import {ArrowRight} from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useContext } from "react";
+import { ContactFormContext } from "@/context/cardContextProvider";
 function Footer() {
   const footerLinks = [
      "Home", "About", "Portfolio", 'Contact'
 
   ]
+  const {handleFormState} = useContext(ContactFormContext)
 
   return (
     <footer className="md:min-h-screen pt-20 bg-linear-to-tl from-gray-500/20 via-gray-400/60 to-transparent flex flex-col items-center py-10 gap-10" >
@@ -17,7 +20,7 @@ function Footer() {
           Always Open to new Opportunities, collaborations, and creative challenges.
           Let's work together to bring your ideas to life
         </p>
-        <Button className={'rounded-[30px] text-white bg-black mt-6'}>
+        <Button onClick={handleFormState} className={'rounded-[30px] text-white bg-black mt-6'}>
           <ArrowRight/>
            Get In Touch
 

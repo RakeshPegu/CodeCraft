@@ -69,8 +69,14 @@ function Portfolio() {
 return (
 <section
   id="project"
-  className="relative py-24 md:py-32 overflow-hidden"
+  className="relative py-24 md:py-32 overflow-hidden md:flex flex-col gap-10"
 >
+  <div className="flex flex-col items-center px-4 gap-6 ">
+        <h2 className="text-2xl text-gray-500 font-corthia">/ Portfolio</h2>
+        <h3 className="text-4xl md:text-6xl text-center font-serif">
+          Featured <span className="text-gray-500">works</span>
+        </h3>
+  </div>
   <div className="grid grid-cols-1 md:grid-cols-2 gap-10 px-6 md:px-12">
 
     {/* Left column */}
